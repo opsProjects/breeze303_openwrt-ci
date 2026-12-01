@@ -1,4 +1,5 @@
-name: AX5-WIFI
+# AX5-only 精简版：已在 config 中移除 homeproxy / sing-box / zerotier / ddns（保留 firewall）
+name: AX5-WIFI-MINI
 
 on:
   workflow_dispatch:
@@ -6,15 +7,15 @@ on:
     - cron: 0 19 * * *
 
 env:
-  REPO_URL: https://github.com/LiBwrt/openwrt-6.x.git
-  REPO_BRANCH: main-nss
+  REPO_URL: https://github.com/LiBwrt/LibWrt.git
+  REPO_BRANCH: 25.12-nss
   CONFIG_FILE: configs/ipq60xx-ax5-wifi.config
   DIY_SCRIPT: libwrt.sh
   CLASH_KERNEL: amd64
   CACHE_TOOLCHAIN: true
   UPLOAD_BIN_DIR: false
   FIRMWARE_RELEASE: true
-  FIRMWARE_TAG: AX5-WIFI
+  FIRMWARE_TAG: AX5-WIFI-MINI
   TZ: Asia/Shanghai
 
 jobs:
